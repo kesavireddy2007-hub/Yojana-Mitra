@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yojana Mithra - AI Government Scheme Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="18" r="12"></circle>
+                    <circle cx="18" cy="18" r="3"></circle>
+                    <path d="M18 6v9"></path>
+                    <path d="M18 21v9"></path>
+                    <path d="M6 18h9"></path>
+                    <path d="M21 18h9"></path>
+                    <path d="M9.5 9.5l6.4 6.4"></path>
+                    <path d="M20.1 20.1l6.4 6.4"></path>
+                    <path d="M26.5 9.5l-6.4 6.4"></path>
+                    <path d="M15.9 20.1l-6.4 6.4"></path>
+                </svg>
+            </div>
+
+            <div class="brand-info">
+                <h1>YOJANA MITHRA</h1>
+                <p>AI GOVERNMENT SCHEME ASSISTANT</p>
+            </div>
+        </div>
+
+        <div class="language" role="group" aria-label="Select language">
+            <button type="button" id="langTeBtn" class="active" data-lang="te-IN" aria-pressed="true">తెలుగు</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" id="langEnBtn" data-lang="en-IN" aria-pressed="false">English</button>
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <div class="welcome-section">
+
+            <h2 class="welcome-title" id="welcomeTitle">Namaskaram!</h2>
+
+            <p class="telugu-text" id="welcomeSubtitle">
+                మీకు ఏ ప్రభుత్వ పథకం గురించి తెలుసుకోవాలి?
+            </p>
+
+        </div>
+
+
+        <div class="mic-area" id="micArea">
+
+            <div class="glow-background"></div>
+
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="thinking-ring" aria-hidden="true"></div>
+
+            <button
+                type="button"
+                class="mic-button"
+                id="micButton"
+                aria-label="Start voice assistant">
+
+                <svg class="mic-icon" viewBox="0 0 24 24"
+                     width="52"
+                     height="52"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+                    <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                    <path d="M12 19v3"></path>
+                    <path d="M8 22h8"></path>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <p class="tap-text" id="tapText">మాట్లాడటానికి నొక్కండి</p>
+
+        <p id="micStatus" class="mic-status" aria-live="polite" role="status"></p>
+
+        <!-- Minimal conversation view (revealed only after interaction) -->
+        <section class="conversation-panel" id="conversationPanel" hidden aria-label="Conversation">
+            <div class="conversation-messages" id="conversationMessages" role="log" aria-live="polite"></div>
+
+            <div class="scheme-results" id="schemeResults" hidden aria-label="Matched verified schemes"></div>
+
+            <div class="conversation-actions">
+                <button type="button" class="action-chip" id="replayBtn" hidden>
+                    Replay
+                </button>
+                <button type="button" class="action-chip" id="stopBtn" hidden>
+                    Stop
+                </button>
+                <button type="button" class="action-chip action-chip-subtle" id="newChatBtn">
+                    New Chat
+                </button>
+            </div>
+        </section>
+
+        <!-- Unobtrusive text input toggle (shown automatically if browser lacks mic recognition) -->
+        <div class="type-fallback" id="typeFallback">
+            <button type="button" class="type-toggle" id="typeToggleBtn">Type instead</button>
+
+            <form class="type-form" id="typeForm" hidden>
+                <input
+                    type="text"
+                    id="textInput"
+                    class="type-input"
+                    placeholder="Ask about a government scheme..."
+                    maxlength="1500"
+                    autocomplete="off"
+                    aria-label="Type your question">
+                <button type="submit" class="type-send-btn" id="textSendBtn">Ask</button>
+            </form>
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

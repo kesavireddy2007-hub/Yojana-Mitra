@@ -1,0 +1,4 @@
+backend/.env
+backend/node_modules/
+backend/private_uploads/
+backend/temp_uploads/

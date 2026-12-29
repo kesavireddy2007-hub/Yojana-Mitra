@@ -1,0 +1,720 @@
+[
+  {
+    "id": "annadata-sukhibhava",
+    "name": "Annadata Sukhibhava (with PM-KISAN)",
+    "nameTe": "అన్నదాత సుఖీభవ (PM-KISAN తో కలిపి)",
+    "level": "AP + Central",
+    "category": "farmer",
+    "keywords": [
+      "annadata",
+      "sukhibhava",
+      "farmer",
+      "farming",
+      "agriculture",
+      "rythu",
+      "raitulu",
+      "raitu",
+      "kisan",
+      "land",
+      "crop",
+      "రైతు",
+      "రైతులు",
+      "అన్నదాత",
+      "సుఖీభవ",
+      "వ్యవసాయం",
+      "పంట",
+      "భూమి"
+    ],
+    "summaryEn": "Integrated farmer welfare scheme combining Andhra Pradesh state support with Central PM-KISAN.",
+    "summaryTe": "ఆంధ్రప్రదేశ్ రాష్ట్ర సహాయం మరియు కేంద్ర PM-KISAN ను కలిపిన రైతు సంక్షేమ పథకం.",
+    "benefitsEn": "Total financial assistance of ₹20,000 per year per eligible farmer family (₹14,000 AP state share + ₹6,000 Central PM-KISAN share), disbursed in installments.",
+    "benefitsTe": "అర్హులైన రైతు కుటుంబానికి ఏడాదికి మొత్తం ₹20,000 ఆర్థిక సహాయం (రాష్ట్ర వాటా ₹14,000 + కేంద్ర PM-KISAN ₹6,000) విడతల వారీగా అందజేస్తారు.",
+    "eligibilityEn": [
+      "Permanent resident of Andhra Pradesh",
+      "Land-owning farmer family or registered tenant cultivator meeting state guidelines",
+      "Must have an Aadhaar-linked bank account and valid land records (Pattadar passbook where applicable)",
+      "Income tax payers and regular government employees/pensioners are generally excluded"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ శాశ్వత నివాసి అయి ఉండాలి",
+      "భూమి గల రైతు కుటుంబం లేదా రాష్ట్ర నిబంధనల ప్రకారం నమోదైన కౌలు రైతు",
+      "ఆధార్ లింక్ అయిన బ్యాంకు ఖాతా మరియు భూమి పత్రాలు (పట్టాదార్ పాస్‌బుక్) ఉండాలి",
+      "ఆదాయపు పన్ను చెల్లింపుదారులు మరియు ప్రభుత్వ ఉద్యోగులకు సాధారణంగా వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Land records / Pattadar Passbook (or tenant cultivator card where applicable)",
+      "Aadhaar-linked Bank Account Passbook",
+      "Ration / Rice Card",
+      "Active Mobile Number"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "భూమి పత్రాలు / పట్టాదార్ పాస్‌బుక్",
+      "ఆధార్ లింక్ అయిన బ్యాంకు పాస్‌బుక్",
+      "రేషన్ / రైస్ కార్డు",
+      "మొబైల్ నంబర్"
+    ],
+    "officialPortal": "https://pmkisan.gov.in",
+    "applicationChannel": "Department of Agriculture / Grama or Ward Sachivalayam",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "occupations": ["farmer"],
+      "excludeGovtEmployee": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "pm-kisan",
+    "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+    "nameTe": "పీఎం-కిసాన్ (ప్రధాన మంత్రి కిసాన్ సమ్మాన్ నిధి)",
+    "level": "Central",
+    "category": "farmer",
+    "keywords": [
+      "pm kisan",
+      "pm-kisan",
+      "pmkisan",
+      "kisan samman",
+      "farmer",
+      "agriculture",
+      "rythu",
+      "రైతు",
+      "కిసాన్",
+      "పీఎం కిసాన్",
+      "వ్యవసాయం"
+    ],
+    "summaryEn": "Central Government income support scheme for landholding farmer families.",
+    "summaryTe": "భూమి గల రైతు కుటుంబాలకు కేంద్ర ప్రభుత్వ ఆదాయ సహాయ పథకం.",
+    "benefitsEn": "₹6,000 per year disbursed in three equal installments of ₹2,000 directly into Aadhaar-linked bank accounts.",
+    "benefitsTe": "ఏడాదికి ₹6,000 ను మూడు విడతల్లో (ప్రతి విడతకు ₹2,000) నేరుగా ఆధార్ లింక్ అయిన బ్యాంకు ఖాతాలో జమ చేస్తారు.",
+    "eligibilityEn": [
+      "Landholding farmer family (husband, wife, minor children) with cultivable land in land records",
+      "Excludes institutional landholders, constitutional post holders, income tax payers, serving/retired government employees (except Class IV/MTS/Group D), and certain professionals (doctors, engineers, lawyers, CAs)"
+    ],
+    "eligibilityTe": [
+      "భూమి రికార్డులలో సాగు భూమి ఉన్న రైతు కుటుంబం",
+      "ఆదాయపు పన్ను చెల్లింపుదారులు, ప్రభుత్వ ఉద్యోగులు (Group D/MTS మినహా) మరియు వృత్తి నిపుణులకు (డాక్టర్లు, ఇంజనీర్లు, లాయర్లు, CAలు) వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Land ownership records",
+      "Aadhaar-linked Bank Passbook",
+      "Active Mobile Number"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "భూమి యాజమాన్య పత్రాలు",
+      "ఆధార్ లింక్ అయిన బ్యాంకు పాస్‌బుక్",
+      "మొబైల్ నంబర్"
+    ],
+    "officialPortal": "https://pmkisan.gov.in",
+    "applicationChannel": "pmkisan.gov.in or Grama/Ward Sachivalayam / CSC",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "ANY",
+      "occupations": ["farmer"],
+      "excludeGovtEmployee": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "thalliki-vandanam",
+    "name": "Thalliki Vandanam",
+    "nameTe": "తల్లికి వందనం",
+    "level": "AP State",
+    "category": "education",
+    "keywords": [
+      "thalliki vandanam",
+      "talliki",
+      "school",
+      "child",
+      "children",
+      "student",
+      "mother",
+      "amma vodi",
+      "education",
+      "inter",
+      "intermediate",
+      "తల్లికి వందనం",
+      "పిల్లలు",
+      "పాఠశాల",
+      "విద్యార్థి",
+      "చదువు",
+      "ఇంటర్"
+    ],
+    "summaryEn": "Andhra Pradesh education support scheme for mothers/guardians of school-going children from Class 1 to Intermediate.",
+    "summaryTe": "1వ తరగతి నుండి ఇంటర్మీడియట్ వరకు చదువుతున్న పిల్లల తల్లులకు ఆంధ్రప్రదేశ్ ప్రభుత్వ విద్యా సహాయ పథకం.",
+    "benefitsEn": "₹15,000 per year for each eligible school-going child (Class 1 to Class 12/Intermediate), provided to the mother or guardian.",
+    "benefitsTe": "1వ తరగతి నుండి ఇంటర్మీడియట్ వరకు చదువుతున్న అర్హులైన ప్రతి విద్యార్థికి ఏడాదికి ₹15,000 ఆర్థిక సహాయం.",
+    "eligibilityEn": [
+      "Resident family in Andhra Pradesh with child enrolled in Class 1 to Intermediate in a recognized school/junior college",
+      "Minimum required school attendance (typically 75%)",
+      "White ration card / low-income eligibility criteria apply",
+      "Government employees and income tax payers are generally excluded"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ నివాసి అయి ఉండి, గుర్తింపు పొందిన పాఠశాల/జూనియర్ కాలేజీలో 1వ తరగతి నుండి ఇంటర్ వరకు పిల్లలు చదువుతుండాలి",
+      "సాధారణంగా కనీసం 75% హాజరు అవసరం",
+      "వైట్ రేషన్ కార్డు / తక్కువ ఆదాయ నిబంధనలు వర్తిస్తాయి",
+      "ప్రభుత్వ ఉద్యోగులు మరియు ఆదాయపు పన్ను చెల్లింపుదారులకు సాధారణంగా వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card of Mother/Guardian and Student",
+      "White Ration / Rice Card",
+      "School / College Enrollment & Attendance record",
+      "Mother's Aadhaar-linked Bank Account details"
+    ],
+    "documentsTe": [
+      "తల్లి మరియు విద్యార్థి ఆధార్ కార్డు",
+      "వైట్ రేషన్ / రైస్ కార్డు",
+      "పాఠశాల/కాలేజీ ప్రవేశం మరియు హాజరు వివరాలు",
+      "తల్లి బ్యాంకు ఖాతా వివరాలు (ఆధార్ లింక్ అయినవి)"
+    ],
+    "officialPortal": "https://gsws-nbm.ap.gov.in",
+    "applicationChannel": "School Education Department / Grama or Ward Sachivalayam",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "occupations": ["student", "parent"],
+      "hasSchoolChild": true,
+      "excludeGovtEmployee": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "ap-post-matric-scholarship",
+    "name": "AP Post-Matric Scholarships (RTF & MTF - Jnanabhumi)",
+    "nameTe": "ఆంధ్రప్రదేశ్ పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ (జ్ఞానభూమి - RTF & MTF)",
+    "level": "AP State",
+    "category": "education",
+    "keywords": [
+      "scholarship",
+      "jnanabhumi",
+      "vidya deevena",
+      "vasathi deevena",
+      "rtf",
+      "mtf",
+      "college",
+      "degree",
+      "btech",
+      "engineering",
+      "polytechnic",
+      "iti",
+      "pg",
+      "student",
+      "fee reimbursement",
+      "స్కాలర్‌షిప్",
+      "జ్ఞానభూమి",
+      "విద్యార్థి",
+      "కళాశాల",
+      "డిగ్రీ",
+      "ఫీజు",
+      "విద్యా దీవెన"
+    ],
+    "summaryEn": "Fee reimbursement (RTF) and maintenance allowance (MTF) for eligible higher-education students in Andhra Pradesh.",
+    "summaryTe": "ఆంధ్రప్రదేశ్‌లో ఉన్నత విద్య చదువుతున్న అర్హులైన విద్యార్థులకు ఫీజు రీయింబర్స్‌మెంట్ (RTF) మరియు వసతి/నిర్వహణ భత్యం (MTF).",
+    "benefitsEn": "Full approved tuition fee reimbursement (RTF) plus annual maintenance fee (MTF): ITI ₹10,000, Polytechnic ₹15,000, Degree/Professional/PG ₹20,000 per year.",
+    "benefitsTe": "పూర్తి ట్యూషన్ ఫీజు రీయింబర్స్‌మెంట్ (RTF) మరియు ఏడాదికి నిర్వహణ భత్యం (MTF): ITI ₹10,000, పాలిటెక్నిక్ ₹15,000, డిగ్రీ/ప్రొఫెషనల్/PG ₹20,000.",
+    "eligibilityEn": [
+      "Permanent resident of Andhra Pradesh enrolled via convener quota in recognized ITI, Polytechnic, Degree, Professional, or PG course",
+      "Annual family income must not exceed ₹2.5 lakh",
+      "Open to SC, ST, BC, EBC, Kapu, Minority, and Differently-Abled categories",
+      "Minimum 75% attendance required; distance learning/management quota seats excluded",
+      "Excludes families with government employees/pensioners (except sanitary workers), income tax payers, four-wheeler owners (commercial taxis/tractors/autos excepted), or land above 10 acres wet / 25 acres dry"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ నివాసి అయి ఉండి కన్వీనర్ కోటాలో ITI, పాలిటెక్నిక్, డిగ్రీ, ప్రొఫెషనల్ లేదా PG కోర్సులో చేరి ఉండాలి",
+      "వార్షిక కుటుంబ ఆదాయం ₹2.5 లక్షలు మించకూడదు",
+      "SC, ST, BC, EBC, కాపు, మైనారిటీ మరియు దివ్యాంగ విద్యార్థులకు వర్తిస్తుంది",
+      "కనీసం 75% హాజరు తప్పనిసరి",
+      "ప్రభుత్వ ఉద్యోగులు, పన్ను చెల్లింపుదారులు, నాలుగు చక్రాల వాహనం ఉన్న కుటుంబాలకు (వాణిజ్య వాహనాలు మినహా) వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card (student and mother)",
+      "Income Certificate & Caste Certificate (MeeSeva)",
+      "White Ration / Rice Card",
+      "Study / Bonafide Certificates & Admission Allotment order",
+      "Bank Account Passbook (linked with Aadhaar)"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు (విద్యార్థి మరియు తల్లి)",
+      "ఆదాయ ధృవీకరణ పత్రం & కుల ధృవీకరణ పత్రం (మీసేవ)",
+      "వైట్ రేషన్ / రైస్ కార్డు",
+      "స్టడీ సర్టిఫికెట్లు & ప్రవేశ పత్రం",
+      "ఆధార్ లింక్ అయిన బ్యాంకు పాస్‌బుక్"
+    ],
+    "officialPortal": "https://jnanabhumi.ap.gov.in",
+    "applicationChannel": "College Scholarship Desk / Jnanabhumi Portal",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "occupations": ["student"],
+      "maxAnnualIncome": 250000,
+      "excludeGovtEmployee": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "ntr-bharosa-pension",
+    "name": "NTR Bharosa Pension Scheme",
+    "nameTe": "ఎన్టీఆర్ భరోసా పెన్షన్ పథకం",
+    "level": "AP State",
+    "category": "pension",
+    "keywords": [
+      "pension",
+      "ntr bharosa",
+      "bharosa",
+      "old age",
+      "senior citizen",
+      "widow",
+      "disabled",
+      "disability",
+      "handicapped",
+      "weaver",
+      "fisherman",
+      "single woman",
+      "toddy tapper",
+      "పెన్షన్",
+      "భరోసా",
+      "వృద్ధాప్య",
+      "వితంతు",
+      "దివ్యాంగ",
+      "చేనేత",
+      "మత్స్యకార",
+      "ఒంటరి మహిళ"
+    ],
+    "summaryEn": "Monthly social security pension for elderly, widows, persons with disabilities, single women, and vulnerable traditional workers in Andhra Pradesh.",
+    "summaryTe": "ఆంధ్రప్రదేశ్‌లోని వృద్ధులు, వితంతువులు, దివ్యాంగులు, ఒంటరి మహిళలు మరియు బలహీన వర్గాలకు నెలవారీ సామాజిక భద్రత పెన్షన్.",
+    "benefitsEn": "₹4,000 per month for old-age, widow, single women, weaver, toddy tapper, and fishermen categories. Higher pensions apply for severe disabilities and specified chronic illnesses (up to ₹6,000 or more depending on certified grading).",
+    "benefitsTe": "వృద్ధాప్య, వితంతు, ఒంటరి మహిళ, చేనేత, గీత కార్మిక, మత్స్యకార వర్గాలకు నెలకు ₹4,000. తీవ్ర దివ్యాంగులు మరియు దీర్ఘకాలిక వ్యాధిగ్రస్తులకు ధృవీకరణ ప్రకారం ఎక్కువ పెన్షన్ (₹6,000 లేదా ఆపై) వర్తిస్తుంది.",
+    "eligibilityEn": [
+      "Permanent resident of Andhra Pradesh",
+      "Old-age pension generally requires age 60 years or above (lower age thresholds apply for certain vulnerable categories such as widow, disabled, or traditional occupations)",
+      "Economically vulnerable / low-income household criteria apply",
+      "Government employees, income tax payers, and private four-wheeler owners are generally excluded"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ శాశ్వత నివాసి అయి ఉండాలి",
+      "వృద్ధాప్య పెన్షన్‌కు సాధారణంగా 60 ఏళ్లు లేదా అంతకంటే ఎక్కువ వయస్సు ఉండాలి",
+      "పేద / తక్కువ ఆదాయ కుటుంబాలకు వర్తిస్తుంది",
+      "ప్రభుత్వ ఉద్యోగులు, ఆదాయపు పన్ను చెల్లింపుదారులు మరియు ప్రైవేటు నాలుగు చక్రాల వాహనం ఉన్నవారికి సాధారణంగా వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Age Proof (for old-age pension) or Death Certificate of spouse (for widow) or SADAREM Certificate (for disability)",
+      "White Ration / Rice Card",
+      "Residence Proof",
+      "Bank Passbook / Active Mobile Number"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "వయస్సు ధృవీకరణ పత్రం / మరణ ధృవీకరణ పత్రం (వితంతు) / సదరం సర్టిఫికెట్ (దివ్యాంగ)",
+      "వైట్ రేషన్ / రైస్ కార్డు",
+      "నివాస ధృవీకరణ పత్రం",
+      "బ్యాంకు పాస్‌బుక్ / మొబైల్ నంబర్"
+    ],
+    "officialPortal": "https://sspensions.ap.gov.in",
+    "applicationChannel": "Grama / Ward Sachivalayam",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "specialPensionEligible": true,
+      "excludeGovtEmployee": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "stree-shakti",
+    "name": "Stree Shakti Scheme (Free Bus Travel)",
+    "nameTe": "స్త్రీ శక్తి పథకం (ఉచిత బస్సు ప్రయాణం)",
+    "level": "AP State",
+    "category": "women",
+    "keywords": [
+      "stree shakti",
+      "free bus",
+      "bus travel",
+      "women",
+      "female",
+      "girl",
+      "lady",
+      "apsrtc",
+      "rtc",
+      "transgender",
+      "స్త్రీ శక్తి",
+      "ఉచిత బస్సు",
+      "బస్సు",
+      "మహిళ",
+      "మహిళలు",
+      "ఆడవారు"
+    ],
+    "summaryEn": "Free travel on eligible APSRTC buses across Andhra Pradesh for women, girls, and transgender residents.",
+    "summaryTe": "ఆంధ్రప్రదేశ్‌లోని మహిళలు, బాలికలు మరియు ట్రాన్స్‌జెండర్ నివాసితులకు అర్హమైన APSRTC బస్సులలో ఉచిత ప్రయాణం.",
+    "benefitsEn": "Zero-fare free travel on APSRTC Pallevelugu, Ultra Pallevelugu, City Ordinary, Express, and Metro Express buses within Andhra Pradesh. (Excludes AC, Super Luxury, Interstate, and non-stop special services.)",
+    "benefitsTe": "ఆంధ్రప్రదేశ్‌లో APSRTC పల్లెవెలుగు, అల్ట్రా పల్లెవెలుగు, సిటీ ఆర్డినరీ, ఎక్స్‌ప్రెస్ మరియు మెట్రో ఎక్స్‌ప్రెస్ బస్సులలో ఉచిత ప్రయాణం. (AC, సూపర్ లగ్జరీ, అంతర్రాష్ట్ర బస్సులకు వర్తించదు.)",
+    "eligibilityEn": [
+      "Women, girls, and transgender individuals who are residents/domiciled in Andhra Pradesh",
+      "No prior online application needed; carry valid AP residency photo ID while travelling"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ నివాసితులైన మహిళలు, బాలికలు మరియు ట్రాన్స్‌జెండర్లు",
+      "ముందస్తు ఆన్‌లైన్ దరఖాస్తు అవసరం లేదు; ప్రయాణ సమయంలో చెల్లుబాటు అయ్యే AP గుర్తింపు కార్డు చూపించాలి"
+    ],
+    "documentsEn": [
+      "Any valid photo ID confirming AP residency (Aadhaar Card, Voter ID, or Ration Card)"
+    ],
+    "documentsTe": [
+      "ఆంధ్రప్రదేశ్ నివాసాన్ని తెలిపే ఫోటో గుర్తింపు కార్డు (ఆధార్ కార్డు, ఓటర్ ID లేదా రేషన్ కార్డు)"
+    ],
+    "officialPortal": "https://apsrtc.ap.gov.in",
+    "applicationChannel": "No application required — show valid ID on eligible APSRTC buses",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "genders": ["female", "transgender"]
+    }
+  },
+  {
+    "id": "deepam-2",
+    "name": "Deepam 2.0 Scheme",
+    "nameTe": "దీపం 2.0 పథకం",
+    "level": "AP State",
+    "category": "household",
+    "keywords": [
+      "deepam",
+      "gas",
+      "lpg",
+      "cylinder",
+      "free gas",
+      "cooking gas",
+      "stove",
+      "ration card",
+      "దీపం",
+      "గ్యాస్",
+      "సిలిండర్",
+      "ఉచిత గ్యాస్",
+      "వంట గ్యాస్"
+    ],
+    "summaryEn": "Household clean cooking fuel scheme providing free domestic LPG cylinders to eligible Andhra Pradesh families.",
+    "summaryTe": "అర్హులైన ఆంధ్రప్రదేశ్ కుటుంబాలకు ఉచిత వంట గ్యాస్ సిలిండర్లను అందించే పథకం.",
+    "benefitsEn": "3 free domestic LPG cylinders per year per eligible household (generally one cylinder every four months).",
+    "benefitsTe": "అర్హులైన ప్రతి కుటుంబానికి ఏడాదికి 3 ఉచిత వంట గ్యాస్ సిలిండర్లు (సాధారణంగా 4 నెలలకు ఒకటి).",
+    "eligibilityEn": [
+      "Permanent resident household in Andhra Pradesh",
+      "Valid White Ration Card / food security card",
+      "Active domestic LPG connection registered in the household",
+      "Tax-paying households and overlapping commercial connections are excluded"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ శాశ్వత నివాస కుటుంబం",
+      "చెల్లుబాటు అయ్యే వైట్ రేషన్ / రైస్ కార్డు",
+      "కుటుంబ పేరుపై యాక్టివ్ గృహ LPG కనెక్షన్ ఉండాలి",
+      "ఆదాయపు పన్ను చెల్లింపుదారులకు వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "White Ration / Rice Card",
+      "LPG Gas Connection Passbook / Consumer Number",
+      "Aadhaar-linked Bank Account details"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "వైట్ రేషన్ / రైస్ కార్డు",
+      "గ్యాస్ కనెక్షన్ పాస్‌బుక్ / కన్జ్యూమర్ నంబర్",
+      "ఆధార్ లింక్ అయిన బ్యాంకు ఖాతా వివరాలు"
+    ],
+    "officialPortal": "https://bm-sgsw.ap.gov.in",
+    "applicationChannel": "Local LPG distributor / MeeSeva / Grama or Ward Sachivalayam",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "hasRationCardRequired": true,
+      "excludeTaxPayer": true
+    }
+  },
+  {
+    "id": "dr-ntr-vaidya-seva",
+    "name": "Dr. NTR Vaidya Seva (Aarogyasri)",
+    "nameTe": "డా. ఎన్టీఆర్ వైద్య సేవ (ఆరోగ్యశ్రీ)",
+    "level": "AP State",
+    "category": "health",
+    "keywords": [
+      "ntr vaidya seva",
+      "vaidya seva",
+      "aarogyasri",
+      "arogyasri",
+      "health",
+      "hospital",
+      "medical",
+      "surgery",
+      "insurance",
+      "doctor",
+      "treatment",
+      "ఆరోగ్యశ్రీ",
+      "వైద్య సేవ",
+      "ఆరోగ్యం",
+      "ఆసుపత్రి",
+      "వైద్యం",
+      "బీమా",
+      "శస్త్రచికిత్స"
+    ],
+    "summaryEn": "Cashless health protection scheme in Andhra Pradesh covering major medical and surgical procedures.",
+    "summaryTe": "ఆంధ్రప్రదేశ్‌లోని అర్హులైన కుటుంబాలకు పెద్ద వైద్య చికిత్సలు మరియు శస్త్రచికిత్సలకు నగదు రహిత ఆరోగ్య రక్షణ పథకం.",
+    "benefitsEn": "Cashless medical and surgical treatment coverage up to ₹25 lakh per family per year at empanelled network hospitals across Andhra Pradesh.",
+    "benefitsTe": "ఎంప్యానెల్ చేసిన నెట్‌వర్క్ ఆసుపత్రులలో కుటుంబానికి ఏడాదికి ₹25 లక్షల వరకు నగదు రహిత వైద్యం మరియు శస్త్రచికిత్సల కవరేజ్.",
+    "eligibilityEn": [
+      "Permanent resident of Andhra Pradesh",
+      "BPL / White Ration Card households or families with annual income up to ₹5 lakh registered in the state database"
+    ],
+    "eligibilityTe": [
+      "ఆంధ్రప్రదేశ్ శాశ్వత నివాసి",
+      "BPL / వైట్ రేషన్ కార్డు లేదా వార్షిక ఆదాయం ₹5 లక్షల లోపు ఉన్న కుటుంబాలు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "White Ration / Rice Card or Income Certificate",
+      "Approach the Vaidya Mithra desk at any empanelled network or government hospital"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "వైట్ రేషన్ / రైస్ కార్డు లేదా ఆదాయ ధృవీకరణ పత్రం",
+      "ఎంప్యానెల్ ఆసుపత్రిలోని వైద్య మిత్ర డెస్క్‌ను సంప్రదించవచ్చు"
+    ],
+    "officialPortal": "https://drntrvaidyaseva.ap.gov.in",
+    "applicationChannel": "Vaidya Mithra Desk at empanelled hospitals / drntrvaidyaseva.ap.gov.in",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "AP",
+      "maxAnnualIncome": 500000
+    }
+  },
+  {
+    "id": "ayushman-bharat-pmjay",
+    "name": "Ayushman Bharat PM-JAY",
+    "nameTe": "ఆయుష్మాన్ భారత్ PM-JAY",
+    "level": "Central",
+    "category": "health",
+    "keywords": [
+      "ayushman",
+      "pmjay",
+      "pm-jay",
+      "health insurance",
+      "hospital",
+      "medical",
+      "senior citizen",
+      "70",
+      "vay vandana",
+      "ఆయుష్మాన్",
+      "ఆరోగ్య బీమా",
+      "ఆసుపత్రి",
+      "వైద్యం"
+    ],
+    "summaryEn": "Central cashless health insurance scheme for eligible low-income families and senior citizens aged 70+.",
+    "summaryTe": "అర్హులైన తక్కువ ఆదాయ కుటుంబాలకు మరియు 70 ఏళ్లు పైబడిన సీనియర్ సిటిజన్లకు కేంద్ర నగదు రహిత ఆరోగ్య బీమా పథకం.",
+    "benefitsEn": "Cashless hospitalization cover up to ₹5 lakh per family per year at empanelled public and private hospitals across India. Senior citizens aged 70+ get an independent top-up cover up to ₹5 lakh regardless of income (Ayushman Vay Vandana).",
+    "benefitsTe": "దేశవ్యాప్తంగా ఎంప్యానెల్ ఆసుపత్రులలో కుటుంబానికి ఏడాదికి ₹5 లక్షల వరకు నగదు రహిత వైద్య కవరేజ్. 70 ఏళ్లు పైబడిన వృద్ధులకు ఆదాయంతో సంబంధం లేకుండా ₹5 లక్షల అదనపు కవర్ (ఆయుష్మాన్ వయ్ వందన).",
+    "eligibilityEn": [
+      "Rural families meeting SECC 2011 deprivation criteria, or urban families in eligible occupational categories",
+      "All senior citizens aged 70 years and above qualify for Ayushman Vay Vandana regardless of income"
+    ],
+    "eligibilityTe": [
+      "గ్రామీణ ప్రాంతాల్లో SECC 2011 అర్హత లేదా పట్టణ ప్రాంతాల్లో నిర్దేశిత వృత్తి వర్గాలకు చెందిన కుటుంబాలు",
+      "70 ఏళ్లు పైబడిన వృద్ధులందరికీ ఆదాయంతో సంబంధం లేకుండా ఆయుష్మాన్ వయ్ వందన కవర్ వర్తిస్తుంది"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Ration Card / Family ID",
+      "Aadhaar-linked Mobile Number for OTP verification"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "రేషన్ కార్డు / ఫ్యామిలీ ID",
+      "OTP కోసం ఆధార్ లింక్ అయిన మొబైల్ నంబర్"
+    ],
+    "officialPortal": "https://beneficiary.nha.gov.in",
+    "applicationChannel": "beneficiary.nha.gov.in / Grama or Ward Sachivalayam / CSC / Empanelled Hospital",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "ANY",
+      "seniorTopUpAge": 70
+    }
+  },
+  {
+    "id": "pmay-g",
+    "name": "PMAY-G (Pradhan Mantri Awas Yojana – Gramin)",
+    "nameTe": "పీఎం ఆవాస్ యోజన – గ్రామీణ్ (PMAY-G)",
+    "level": "Central",
+    "category": "housing",
+    "keywords": [
+      "pmay",
+      "pmay-g",
+      "housing",
+      "house",
+      "home",
+      "pucca house",
+      "illu",
+      "kutcha",
+      "rural house",
+      "ఇల్లు",
+      "గృహ నిర్మాణం",
+      "ఆవాస్ యోజన",
+      "పక్కా ఇల్లు"
+    ],
+    "summaryEn": "Rural housing assistance scheme to construct a pucca house with basic amenities.",
+    "summaryTe": "గ్రామీణ ప్రాంతాల్లోని అర్హులైన కుటుంబాలకు పక్కా ఇల్లు నిర్మించుకునేందుకు ఆర్థిక సహాయ పథకం.",
+    "benefitsEn": "₹1.20 lakh in plain areas (₹1.30 lakh in hilly/difficult/tribal areas) for building a pucca house (min 25 sq.m), plus convergence support for unskilled labour wages under MGNREGA and toilet construction under SBM.",
+    "benefitsTe": "పక్కా ఇల్లు (కనీసం 25 చ.మీ.) నిర్మాణానికి మైదాన ప్రాంతాల్లో ₹1.20 లక్షలు (కొండ/గిరిజన ప్రాంతాల్లో ₹1.30 లక్షలు), అలాగే MGNREGA కూలీ సహాయం మరియు మరుగుదొడ్డి నిర్మాణ సహాయం.",
+    "eligibilityEn": [
+      "Houseless rural households or families living in 0, 1, or 2-room kutcha wall/roof houses",
+      "Excludes families owning motorized 2/3/4-wheelers, mechanized farming equipment, or with a member earning over ₹15,000 per month (check latest verification guidelines)"
+    ],
+    "eligibilityTe": [
+      "ఇల్లు లేని గ్రామీణ కుటుంబాలు లేదా 0, 1, 2 గదుల కచ్చా ఇళ్లలో నివసిస్తున్న కుటుంబాలు",
+      "మోటార్ వాహనం ఉన్న లేదా నెలకు ₹15,000 పైగా సంపాదించే సభ్యుడు ఉన్న కుటుంబాలకు సాధారణంగా వర్తించదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card of household members",
+      "Aadhaar-linked Bank / Post Office Account details",
+      "MGNREGA Job Card number",
+      "Swachh Bharat Mission (SBM) number (if applicable)"
+    ],
+    "documentsTe": [
+      "కుటుంబ సభ్యుల ఆధార్ కార్డులు",
+      "ఆధార్ లింక్ అయిన బ్యాంకు / పోస్టాఫీసు ఖాతా వివరాలు",
+      "MGNREGA జాబ్ కార్డు నంబర్",
+      "స్వచ్ఛ భారత్ మిషన్ (SBM) నంబర్ (వర్తిస్తే)"
+    ],
+    "officialPortal": "https://pmayg.nic.in",
+    "applicationChannel": "Grama Sachivalayam / Rural Development Housing Portal",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "ANY",
+      "areaTypes": ["rural"],
+      "maxAnnualIncome": 180000
+    }
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma Scheme",
+    "nameTe": "పీఎం విశ్వకర్మ పథకం",
+    "level": "Central",
+    "category": "artisan",
+    "keywords": [
+      "vishwakarma",
+      "artisan",
+      "craftsman",
+      "carpenter",
+      "blacksmith",
+      "potter",
+      "tailor",
+      "cobbler",
+      "weaver",
+      "mason",
+      "goldsmith",
+      "barber",
+      "basket",
+      "sculptor",
+      "toolkit",
+      "విశ్వకర్మ",
+      "చేతివృత్తులు",
+      "వడ్రంగి",
+      "కుమ్మరి",
+      "దర్జీ",
+      "కమ్మరి",
+      "మేస్త్రీ",
+      "నాయీ బ్రాహ్మణ",
+      "స్వర్ణకారుడు"
+    ],
+    "summaryEn": "Support scheme for traditional artisans and craftspeople covering skill training, toolkit grant, and collateral-free loans.",
+    "summaryTe": "సాంప్రదాయ చేతివృత్తుల వారికి నైపుణ్య శిక్షణ, టూల్‌కిట్ గ్రాంట్ మరియు పూచీకత్తు లేని రుణాల పథకం.",
+    "benefitsEn": "PM Vishwakarma ID & Certificate, skill training with ₹500/day stipend, ₹15,000 toolkit grant (e-RUPI/e-voucher), and collateral-free enterprise loans up to ₹1 lakh (1st tranche) and ₹2 lakh (2nd tranche) at 5% interest.",
+    "benefitsTe": "పీఎం విశ్వకర్మ ID & సర్టిఫికెట్, రోజుకు ₹500 స్టైఫండ్‌తో శిక్షణ, ₹15,000 టూల్‌కిట్ గ్రాంట్ మరియు 5% వడ్డీకే ₹1 లక్ష (మొదటి విడత) & ₹2 లక్షల (రెండో విడత) పూచీకత్తు లేని రుణం.",
+    "eligibilityEn": [
+      "Aged 18 years or above",
+      "Engaged in eligible traditional family-based trades working with hands and tools (e.g., carpenter, blacksmith, potter, tailor, mason, cobbler, barber, goldsmith, basket weaver, sculptor)",
+      "Should not have availed similar central credit schemes (such as PMEGP or Mudra) recently"
+    ],
+    "eligibilityTe": [
+      "వయస్సు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ ఉండాలి",
+      "సాంప్రదాయ చేతివృత్తులలో (వడ్రంగి, కమ్మరి, కుమ్మరి, దర్జీ, మేస్త్రీ, చెప్పులు కుట్టేవారు, బార్బర్, స్వర్ణకారుడు మొదలైనవి) పనిచేస్తుండాలి",
+      "ఇటీవల PMEGP/ముద్ర వంటి కేంద్ర రుణ పథకాలు పొంది ఉండకూడదు"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Aadhaar-linked Mobile Number",
+      "Updated Bank Account details",
+      "Proof / Self-declaration of traditional trade"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "ఆధార్ లింక్ అయిన మొబైల్ నంబర్",
+      "బ్యాంకు ఖాతా వివరాలు",
+      "సాంప్రదాయ వృత్తి ధృవీకరణ"
+    ],
+    "officialPortal": "https://pmvishwakarma.gov.in",
+    "applicationChannel": "pmvishwakarma.gov.in via CSC / Grama or Ward Sachivalayam",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "ANY",
+      "minAge": 18,
+      "occupations": ["artisan"]
+    }
+  },
+  {
+    "id": "pm-svanidhi",
+    "name": "PM SVANidhi (Street Vendors Micro-Credit)",
+    "nameTe": "పీఎం స్వనిధి (వీధి వ్యాపారుల రుణ పథకం)",
+    "level": "Central",
+    "category": "livelihood",
+    "keywords": [
+      "svanidhi",
+      "street vendor",
+      "vendor",
+      "hawker",
+      "pushcart",
+      "roadside",
+      "small shop",
+      "tea stall",
+      "vegetable seller",
+      "micro loan",
+      "స్వనిధి",
+      "వీధి వ్యాపారి",
+      "వీధి వ్యాపారులు",
+      "తోపుడు బండి",
+      "చిరు వ్యాపారి",
+      "రుణం"
+    ],
+    "summaryEn": "Collateral-free working capital micro-credit loan scheme for street vendors and hawkers.",
+    "summaryTe": "వీధి వ్యాపారులు మరియు చిరు వ్యాపారులకు పూచీకత్తు లేని వర్కింగ్ క్యాపిటల్ రుణ పథకం.",
+    "benefitsEn": "Graded working capital loans: up to ₹10,000 (1st tranche), ₹20,000 (2nd), and ₹50,000 (3rd); 7% annual interest subsidy on timely repayment; digital transaction cashback up to ₹100 per month.",
+    "benefitsTe": "విడతల వారీగా రుణాలు: ₹10,000 (1వ), ₹20,000 (2వ), ₹50,000 (3వ); సకాలంలో చెల్లిస్తే ఏడాదికి 7% వడ్డీ సబ్సిడీ; డిజిటల్ లావాదేవీలపై నెలకు ₹100 వరకు క్యాష్‌బ్యాక్.",
+    "eligibilityEn": [
+      "Street vendors, hawkers, or roadside service providers vending in urban, peri-urban, or adjoining rural limits",
+      "Must hold a Certificate of Vending (CoV)/ID card issued by Urban Local Body (ULB) OR a Letter of Recommendation (LoR) from ULB/TVC"
+    ],
+    "eligibilityTe": [
+      "పట్టణ మరియు సమీప ప్రాంతాల్లో వీధి వ్యాపారం చేసేవారు, తోపుడు బండి వ్యాపారులు లేదా చిరు వ్యాపారులు",
+      "మున్సిపాలిటీ/ULB జారీ చేసిన వెండింగ్ సర్టిఫికెట్ (CoV) లేదా సిఫార్సు లేఖ (LoR) ఉండాలి"
+    ],
+    "documentsEn": [
+      "Aadhaar Card",
+      "Aadhaar-linked Mobile Number",
+      "Bank Account Passbook / cancelled cheque",
+      "Certificate of Vending (CoV) / ID card OR Letter of Recommendation (LoR)"
+    ],
+    "documentsTe": [
+      "ఆధార్ కార్డు",
+      "ఆధార్ లింక్ అయిన మొబైల్ నంబర్",
+      "బ్యాంకు పాస్‌బుక్ / రద్దు చేసిన చెక్కు",
+      "వెండింగ్ సర్టిఫికెట్ (CoV) / ID కార్డు లేదా సిఫార్సు లేఖ (LoR)"
+    ],
+    "officialPortal": "https://pmsvanidhi.mohua.gov.in",
+    "applicationChannel": "pmsvanidhi.mohua.gov.in / Ward Sachivalayam / Banks",
+    "lastVerified": "2026-12-29",
+    "rules": {
+      "state": "ANY",
+      "minAge": 18,
+      "occupations": ["street_vendor"]
+    }
+  }
+]
