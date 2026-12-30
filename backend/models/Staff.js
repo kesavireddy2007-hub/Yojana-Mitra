@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const staffSchema = new mongoose.Schema(
@@ -28,6 +27,23 @@ const staffSchema = new mongoose.Schema(
             enum: ["staff", "admin"],
             default: "staff",
             required: true
+        },
+
+        sachivalayamName: {
+            type: String,
+            default: "Grama/Ward Sachivalayam (Demo)",
+            trim: true
+        },
+
+        employeeCode: {
+            type: String,
+            default: "",
+            trim: true
+        },
+
+        isMockData: {
+            type: Boolean,
+            default: false
         },
 
         isActive: {

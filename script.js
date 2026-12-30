@@ -142,7 +142,10 @@ let activeRequestController = null;
 
 // Active application being completed through voice or typing
 let activeApplicationId = null;
+// Store schemes shown to the citizen
 
+// Waiting for the citizen to identify a scheme
+let pendingApplyIntent = false;
 // HELPERS
 function createId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -407,10 +410,12 @@ async function getMatchingForm(scheme) {
     });
 }
 
-async function startSchemeApplication(scheme, button) {
+async function startSchemeApplication(scheme, button = null) {
     try {
-        button.disabled = true;
-        button.textContent = "Starting...";
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Starting...";
+        }
 
         const form = await getMatchingForm(scheme);
 
@@ -458,7 +463,9 @@ async function startSchemeApplication(scheme, button) {
             );
         }
 
-        button.textContent = "Application Started";
+        if (button) {
+            button.textContent = "Application Started";
+        }
 
     } catch (error) {
         console.error("Start application error:", error);
@@ -468,14 +475,20 @@ async function startSchemeApplication(scheme, button) {
             error.message || t("applicationError")
         );
 
-        button.disabled = false;
-        button.textContent = t("applyLabel");
+        if (button) {
+            button.disabled = false;
+            button.textContent = t("applyLabel");
+        }
     }
 }
 
-function renderMatchedSchemes(matchedSchemes) {
-    if (!schemeResults) return;
 
+function renderMatchedSchemes(matchedSchemes) {
+    lastMatchedSchemes = Array.isArray(matchedSchemes)
+        ? matchedSchemes
+        : [];
+
+    if (!schemeResults) return;
     schemeResults.innerHTML = "";
 
     if (!Array.isArray(matchedSchemes) || matchedSchemes.length === 0) {
@@ -867,7 +880,10 @@ async function sendApplicationAnswer(answer) {
 
     if (!response.ok || !result.success) {
         throw new Error(result.message || "Unable to save answer.");
+    
     }
+    // Refresh dashboard after every saved answer
+    await loadMyApplications();
 
     if (result.completed) {
         const completedId = activeApplicationId;
@@ -931,6 +947,84 @@ async function sendQuestion(questionText) {
 
         return;
     }
+
+    // Handle a pending scheme selection
+    if (pendingApplyIntent) {
+        let selectedScheme = findSelectedScheme(cleaned);
+
+        // Allow the citizen to select by number
+        if (!selectedScheme && /^\d+$/.test(cleaned)) {
+            const index = Number(cleaned) - 1;
+
+            if (index >= 0 && index < lastMatchedSchemes.length) {
+                selectedScheme = lastMatchedSchemes[index];
+            }
+        }
+
+        if (selectedScheme) {
+            pendingApplyIntent = false;
+            isThinking = false;
+
+            await startSchemeApplication(selectedScheme);
+            return;
+        }
+
+        const names = lastMatchedSchemes
+            .map((scheme, index) =>
+                `${index + 1}. ${scheme.name || scheme.nameEn}`
+            )
+            .join(". ");
+
+        const message = `Please say the scheme name or its number. ${names}`;
+
+        appendMessage("assistant", message);
+        lastReply = message;
+        lastReplyLanguage = currentLanguage;
+
+        await speakResponse(message, currentLanguage);
+        return;
+    }
+
+    // Detect a voice request to start an application
+    if (isApplicationIntent(cleaned)) {
+        if (lastMatchedSchemes.length === 1) {
+            isThinking = false;
+            await startSchemeApplication(lastMatchedSchemes[0]);
+            return;
+        }
+
+        if (lastMatchedSchemes.length > 1) {
+            pendingApplyIntent = true;
+
+            const names = lastMatchedSchemes
+                .map((scheme, index) =>
+                    `${index + 1}. ${scheme.name || scheme.nameEn}`
+                )
+                .join(". ");
+
+            const message =
+                `Which scheme would you like to apply for? ${names}`;
+
+            appendMessage("assistant", message);
+            lastReply = message;
+            lastReplyLanguage = currentLanguage;
+
+            await speakResponse(message, currentLanguage);
+            return;
+        }
+
+        const message =
+            "Please ask me to find a suitable government scheme first. Then you can say, I want to apply.";
+
+        appendMessage("assistant", message);
+        lastReply = message;
+        lastReplyLanguage = currentLanguage;
+
+        isThinking = false;
+        await speakResponse(message, currentLanguage);
+        return;
+    }
+
 
     const controller = new AbortController();
     activeRequestController = controller;

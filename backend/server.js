@@ -21,8 +21,11 @@ const {
 
 // Authentication and application form routes
 const authRoutes = require("./routes/authRoutes");
+const citizenRoutes = require("./routes/citizenRoutes");
+const staffRoutes = require("./routes/staffRoutes");
 const applicationFormRoutes = require("./routes/applicationFormRoutes");
 const citizenApplicationRoutes = require("./routes/citizenApplicationRoutes");
+
 const app = express();
 
 // Configuration
@@ -106,15 +109,29 @@ app.use(
 
 app.use(express.json({ limit: "1mb" }));
 
-// Staff authentication API
+// Auth, Citizen, Staff, and Application Form APIs
 app.use("/api/auth", authRoutes);
-app.use("/api/citizen-applications", citizenApplicationRoutes);
-// Secure application form management API
+app.use("/api/citizen", citizenRoutes);
+app.use("/api/staff", staffRoutes);
+
+app.use(
+    "/api/citizen-applications",
+    citizenApplicationRoutes
+);
+
+// Application form management API
 app.use("/api/application-forms", (req, res, next) => {
-    console.log("APPLICATION FORM REQUEST:", req.method, req.originalUrl);
+    console.log(
+        "APPLICATION FORM REQUEST:",
+        req.method,
+        req.originalUrl
+    );
+
     next();
 });
+
 app.use("/api/application-forms", applicationFormRoutes);
+
 console.log(
     "DEBUG - Application form routes:",
     applicationFormRoutes.stack.map(layer => ({
@@ -122,15 +139,23 @@ console.log(
         methods: layer.route?.methods
     }))
 );
-console.log("Staff authentication routes mounted.");
-console.log("Application form routes mounted at /api/application-forms");
 
-// Serve only public frontend files
+console.log("Staff authentication routes mounted.");
+
+console.log(
+    "Application form routes mounted at /api/application-forms"
+);
+
+// Serve frontend files
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 const PUBLIC_FILES = new Map([
     ["/", path.join(ROOT_DIR, "index.html")],
     ["/index.html", path.join(ROOT_DIR, "index.html")],
+    ["/citizen", path.join(ROOT_DIR, "citizen.html")],
+    ["/citizen.html", path.join(ROOT_DIR, "citizen.html")],
+    ["/staff", path.join(ROOT_DIR, "staff.html")],
+    ["/staff.html", path.join(ROOT_DIR, "staff.html")],
     ["/style.css", path.join(ROOT_DIR, "style.css")],
     ["/script.js", path.join(ROOT_DIR, "script.js")]
 ]);
@@ -140,6 +165,9 @@ for (const [route, filePath] of PUBLIC_FILES.entries()) {
         res.sendFile(filePath);
     });
 }
+
+app.use("/styles", express.static(path.join(ROOT_DIR, "styles")));
+app.use("/js", express.static(path.join(ROOT_DIR, "js")));
 
 // Sarvam SDK
 let sarvamClient;
@@ -190,6 +218,7 @@ function normalizeSessionId(rawId) {
     return crypto.randomUUID();
 }
 
+// Language detection
 function normalizeLanguage(rawLang, textSample = "") {
     if (
         typeof rawLang === "string" &&
@@ -249,10 +278,11 @@ function getOrCreateSession(sessionId, language) {
     return session;
 }
 
+// AI system prompt
 function buildSystemPrompt(language) {
     const languageInstruction =
         language === "te-IN"
-            ? "Respond in natural, respectful, simple Telugu (తెలుగు script). If the user clearly speaks English, reply in simple English."
+            ? "Respond in natural, respectful, simple Telugu script. If the user clearly speaks English, reply in simple English."
             : "Respond in clear, simple, friendly Indian English. If the user clearly speaks Telugu, reply in natural Telugu script.";
 
     return [
@@ -261,7 +291,7 @@ function buildSystemPrompt(language) {
         "Remember the earlier messages in this conversation and answer follow-up questions using that context.",
         "Respond dynamically to each question based on its exact meaning. Never repeat a fixed or generic answer.",
         "Speak naturally for audio output: keep answers concise (2 to 4 short sentences unless the user asks for more details).",
-        "Do NOT use markdown formatting such as bold, italics, headings, backticks, or bullet symbols. Write plain spoken sentences.",
+        "Do NOT use markdown formatting such as bold, italics, headings, backticks, or bullet symbols. Write plain spoken text.",
         "When a user asks which government schemes may be available to them, politely ask only 1 or 2 relevant personal or household questions at a time.",
         "Never invent government scheme names, benefit amounts, deadlines, or eligibility criteria.",
         "If you are unsure about current official scheme details or amounts, clearly say so and advise checking at the local Grama/Ward Sachivalayam or official government portal.",
@@ -269,18 +299,20 @@ function buildSystemPrompt(language) {
     ].join("\n");
 }
 
+// Clean text before sending it to voice service
 function cleanTextForVoice(text) {
     return String(text || "")
         .replace(/```[\s\S]*?```/g, "")
         .replace(/\*\*([^*]+)\*\*/g, "$1")
         .replace(/\*([^*]+)\*/g, "$1")
         .replace(/^#+\s*/gm, "")
-        .replace(/^\s*[-•*]\s+/gm, "")
+        .replace(/^\s*[-\u2022*]\s+/gm, "")
         .replace(/`/g, "")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
 }
 
+// Limit TTS text length
 function truncateForTts(text) {
     const cleaned = cleanTextForVoice(text);
 
@@ -294,7 +326,7 @@ function truncateForTts(text) {
         slice.lastIndexOf("."),
         slice.lastIndexOf("?"),
         slice.lastIndexOf("!"),
-        slice.lastIndexOf("।")
+        slice.lastIndexOf("\u0964")
     );
 
     if (lastStop > MAX_TTS_LENGTH * 0.5) {
@@ -304,6 +336,7 @@ function truncateForTts(text) {
     return slice.trim();
 }
 
+// Improved Sarvam API error handling and debugging
 function mapSarvamError(error, contextLabel) {
     const status =
         error?.statusCode ||
@@ -311,9 +344,19 @@ function mapSarvamError(error, contextLabel) {
         error?.response?.status;
 
     console.error(
-        `[${contextLabel}] Sarvam error:`,
-        status || "",
-        error?.message || error
+        `[${contextLabel}] Sarvam error details:`,
+        {
+            name: error?.name,
+            status: status,
+            message: error?.message,
+            responseData: error?.response?.data,
+            responseBody: error?.response?.body,
+            body: error?.body,
+            errorDetails: error?.error,
+            issues: error?.issues,
+            cause: error?.cause?.message,
+            availableProperties: Object.keys(error || {})
+        }
     );
 
     if (status === 401 || status === 403) {
@@ -560,6 +603,15 @@ app.post("/api/tts", async (req, res) => {
             text
         );
 
+        // TTS debugging information
+        console.log("[TTS] Request received:", {
+            language,
+            model: TTS_MODEL,
+            speaker: TTS_SPEAKER,
+            textLength: text.length,
+            containsTelugu: /[\u0C00-\u0C7F]/.test(text)
+        });
+
         const client = await getSarvamClient();
 
         const ttsResponse =
@@ -581,6 +633,11 @@ app.post("/api/tts", async (req, res) => {
         if (!audioBase64) {
             throw new Error("Empty audio response from Sarvam TTS");
         }
+
+        console.log("[TTS] Audio generated successfully:", {
+            language,
+            audioLength: audioBase64.length
+        });
 
         return res.json({
             audioBase64,
@@ -758,4 +815,3 @@ async function startServer() {
 }
 
 startServer();
-

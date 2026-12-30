@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachivalayam Staff Portal — Yojana Mithra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+<div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Staff Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Staff navigation">
+        <div class="sidebar-brand">
+            <div class="brand-mark" aria-hidden="true" style="width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#38BDF8,#0D9488);color:white;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M7 8h10M7 12h6M7 16h4"></path>
+                </svg>
+            </div>
+            <div class="sidebar-brand-text">
+                <h1>YOJANA MITHRA</h1>
+                <span>Sachivalayam Staff</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Operations</div>
+            <button type="button" class="nav-item active" data-view="overview">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                <span>Dashboard Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-view="applications">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>
+                <span>Applications Queue</span>
+                <span class="nav-count" id="navQueueCount">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="missing">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>Missing Documents</span>
+                <span class="nav-count" id="navMissingCount">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="completed">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Completed Records</span>
+            </button>
+
+            <div class="nav-section-label">Automation &amp; Audit</div>
+            <button type="button" class="nav-item" data-view="forms">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+                <span>Scheme Forms (OCR)</span>
+            </button>
+            <button type="button" class="nav-item" data-view="activity">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span>Recent Activity</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="staffAvatar">S</div>
+                <div class="user-meta">
+                    <strong id="staffUserName">Staff Officer</strong>
+                    <span id="staffWardName">Sachivalayam (DEMO)</span>
+                </div>
+            </div>
+            <button type="button" id="logoutBtn" class="nav-item" style="color:#FCA5A5;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+                </button>
+                <h2 id="topbarTitle" class="topbar-title">Sachivalayam Staff Dashboard</h2>
+            </div>
+            <div class="topbar-right">
+                <span class="demo-ribbon">Internal Demo Review &bull; Not Official Approval</span>
+                <button type="button" id="globalRefreshBtn" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <div class="alert alert-warn">
+                <span><strong>Demo Review Notice:</strong> Records labeled <strong>MOCK DATA</strong> are synthetic demonstrations. Marking an application as <em>Reviewed (Demo)</em> or <em>Completed Record (Demo)</em> updates only the Yojana Mithra demo database and does <strong>NOT</strong> represent official government approval or verification.</span>
+            </div>
+
+            <!-- ==================== VIEW: OVERVIEW ==================== -->
+            <section id="view-overview" class="view-panel">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total Applications</span>
+                        <span class="kpi-value" id="kpiTotal">0</span>
+                        <span class="kpi-meta">AI-prepared submissions</span>
+                    </div>
+                    <div class="kpi-card kpi-teal">
+                        <span class="kpi-label">Newly Received</span>
+                        <span class="kpi-value" id="kpiNew">0</span>
+                        <span class="kpi-meta">Status: Submitted (Demo)</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Awaiting Verification</span>
+                        <span class="kpi-value" id="kpiAwaiting">0</span>
+                        <span class="kpi-meta">Ready for staff check</span>
+                    </div>
+                    <div class="kpi-card kpi-danger">
+                        <span class="kpi-label">Missing Documents</span>
+                        <span class="kpi-value" id="kpiMissing">0</span>
+                        <span class="kpi-meta">Flagged by AI checklist</span>
+                    </div>
+                    <div class="kpi-card kpi-success">
+                        <span class="kpi-label">Completed Records</span>
+                        <span class="kpi-value" id="kpiCompleted">0</span>
+                        <span class="kpi-meta">Reviewed / completed (Demo)</span>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Applications by Scheme</h3>
+                                <p class="card-subtitle">Automated workload breakdown</p>
+                            </div>
+                        </div>
+                        <div id="schemeBreakdownBox" class="checklist"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Recent Activity</h3>
+                                <p class="card-subtitle">Citizen submissions, AI OCR &amp; staff reviews</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" data-goto="activity">View Full Log</button>
+                        </div>
+                        <div id="overviewActivityBox" class="timeline"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Latest Submitted Applications</h3>
+                            <p class="card-subtitle">Click Review to inspect citizen details, filled form, documents &amp; AI checklist</p>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" data-goto="applications">Open Full Queue</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference #</th>
+                                    <th>Citizen</th>
+                                    <th>Scheme</th>
+                                    <th>AI Completeness</th>
+                                    <th>Status</th>
+                                    <th>Submitted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overviewAppsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: APPLICATIONS QUEUE ==================== -->
+            <section id="view-applications" class="view-panel" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Citizen Applications Queue</h3>
+                            <p class="card-subtitle">Search, filter, review AI-prepared packets, request corrections, and persist status updates.</p>
+                        </div>
+                    </div>
+
+                    <div class="filters-bar" style="margin-bottom:16px;">
+                        <input type="search" id="filterSearch" class="form-input" placeholder="Search by reference #, citizen name, phone, or scheme...">
+                        <select id="filterStatus" class="form-select">
+                            <option value="all">All Statuses</option>
+                            <option value="submitted_demo">Submitted (Demo)</option>
+                            <option value="awaiting_verification">Awaiting Verification</option>
+                            <option value="missing_documents">Missing Documents</option>
+                            <option value="correction_requested">Correction Requested</option>
+                            <option value="reviewed_demo">Reviewed (Demo)</option>
+                            <option value="completed_demo">Completed Record (Demo)</option>
+                        </select>
+                        <select id="filterScheme" class="form-select">
+                            <option value="all">All Schemes</option>
+                        </select>
+                        <button type="button" id="applyFiltersBtn" class="btn btn-primary btn-sm">Apply</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference #</th>
+                                    <th>Citizen</th>
+                                    <th>Scheme</th>
+                                    <th>AI Ready</th>
+                                    <th>Docs Missing</th>
+                                    <th>Status</th>
+                                    <th>Submitted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: MISSING DOCUMENTS ==================== -->
+            <section id="view-missing" class="view-panel" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Applications with Missing Documents</h3>
+                            <p class="card-subtitle">Automatically flagged by the AI completeness pipeline</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference #</th>
+                                    <th>Citizen</th>
+                                    <th>Scheme</th>
+                                    <th>Missing Docs</th>
+                                    <th>AI Ready</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="missingTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: COMPLETED RECORDS ==================== -->
+            <section id="view-completed" class="view-panel" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Completed &amp; Reviewed Records (Demo)</h3>
+                            <p class="card-subtitle">Internal demo review records — NOT official government approvals.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference #</th>
+                                    <th>Citizen</th>
+                                    <th>Scheme</th>
+                                    <th>Reviewed By</th>
+                                    <th>Status</th>
+                                    <th>Reviewed At</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="completedTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: SCHEME FORMS (PRESERVED ENCRYPTED UPLOAD + OCR) ==================== -->
+            <section id="view-forms" class="view-panel" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Upload Encrypted Application Form (PDF / Image)</h3>
+                            <p class="card-subtitle">Uses existing AES-256-GCM encrypted storage &amp; Tesseract OCR field detection pipeline.</p>
+                        </div>
+                    </div>
+                    <form id="staffFormUpload" style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="ufSchemeId">Scheme ID</label>
+                                <input id="ufSchemeId" class="form-input" placeholder="e.g., annadata-sukhibhava" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ufSchemeName">Scheme Name</label>
+                                <input id="ufSchemeName" class="form-input" placeholder="e.g., Annadata Sukhibhava" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ufFormTitle">Form Title</label>
+                                <input id="ufFormTitle" class="form-input" placeholder="e.g., Farmer Welfare Form 2026" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ufFile">Form Document (PDF, JPG, PNG)</label>
+                                <input id="ufFile" type="file" accept="application/pdf,image/jpeg,image/png" class="form-input" required>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-teal btn-sm">Upload &amp; Encrypt Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Application Forms</h3>
+                    </div>
+                    <div id="staffFormsList" class="doc-grid"></div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW: ACTIVITY LOG ==================== -->
+            <section id="view-activity" class="view-panel" hidden>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">System &amp; Verification Activity Log</h3>
+                    </div>
+                    <div id="fullActivityList" class="timeline"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ==================== MODAL: APPLICATION REVIEW & ACTIONS ==================== -->
+<dialog id="reviewModal" class="modal modal-lg">
+    <div class="modal-header">
+        <div>
+            <h3 id="reviewModalTitle">Application Review</h3>
+            <small id="reviewModalRef" style="color:rgba(255,255,255,0.75); font-size:0.78rem;"></small>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="reviewModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="reviewModalBody"></div>
+    <div class="modal-footer" style="justify-content:space-between;">
+        <span class="form-hint">Actions persist to MongoDB (Demo Review only)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" data-close-modal="reviewModal">Close</button>
+            <button type="button" id="btnRequestCorrection" class="btn btn-danger btn-sm">Request Correction</button>
+            <button type="button" id="btnMarkReviewed" class="btn btn-primary btn-sm">Mark as Reviewed (Demo)</button>
+            <button type="button" id="btnMarkCompleted" class="btn btn-teal btn-sm">Complete Record (Demo)</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="/js/api.js"></script>
+<script src="/js/staff.js"></script>
+</body>
+</html>
