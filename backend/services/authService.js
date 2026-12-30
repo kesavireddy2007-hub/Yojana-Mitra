@@ -1,4 +1,3 @@
-
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -8,9 +7,13 @@ if (!JWT_SECRET) {
     throw new Error("JWT_SECRET is missing from .env");
 }
 
-async function hashPassword(password) {
-    if (typeof password !== "string" || password.length < 12) {
-        throw new Error("Password must contain at least 12 characters.");
+const ISSUER = "yojana-mithra";
+const STAFF_AUDIENCE = "yojana-mithra-staff";
+const CITIZEN_AUDIENCE = "yojana-mithra-citizen";
+
+async function hashPassword(password, minLength = 8) {
+    if (typeof password !== "string" || password.length < minLength) {
+        throw new Error(`Password must contain at least ${minLength} characters.`);
     }
 
     return bcrypt.hash(password, 12);
@@ -24,21 +27,45 @@ function generateToken(staff) {
     return jwt.sign(
         {
             staffId: String(staff._id),
-            role: staff.role
+            role: staff.role,
+            userType: "staff"
         },
         JWT_SECRET,
         {
-            expiresIn: "30m",
-            issuer: "yojana-mithra",
-            audience: "yojana-mithra-staff"
+            expiresIn: "4h",
+            issuer: ISSUER,
+            audience: STAFF_AUDIENCE
         }
     );
 }
 
 function verifyToken(token) {
     return jwt.verify(token, JWT_SECRET, {
-        issuer: "yojana-mithra",
-        audience: "yojana-mithra-staff"
+        issuer: ISSUER,
+        audience: STAFF_AUDIENCE
+    });
+}
+
+function generateCitizenToken(citizen) {
+    return jwt.sign(
+        {
+            citizenId: String(citizen._id),
+            role: "citizen",
+            userType: "citizen"
+        },
+        JWT_SECRET,
+        {
+            expiresIn: "8h",
+            issuer: ISSUER,
+            audience: CITIZEN_AUDIENCE
+        }
+    );
+}
+
+function verifyCitizenToken(token) {
+    return jwt.verify(token, JWT_SECRET, {
+        issuer: ISSUER,
+        audience: CITIZEN_AUDIENCE
     });
 }
 
@@ -46,5 +73,9 @@ module.exports = {
     hashPassword,
     verifyPassword,
     generateToken,
-    verifyToken
+    verifyToken,
+    generateCitizenToken,
+    verifyCitizenToken,
+    STAFF_AUDIENCE,
+    CITIZEN_AUDIENCE
 };

@@ -55,6 +55,9 @@ const LANGUAGE_STRINGS = {
         micDenied: "దయచేసి మైక్రోఫోన్ అనుమతి ఇవ్వండి.",
         noSpeech: "మాట వినిపించలేదు. మళ్లీ ప్రయత్నించండి.",
         micError: "దయచేసి మళ్లీ ప్రయత్నించండి.",
+        micNetworkError: "వాయిస్ సేవకు కనెక్ట్ కాలేకపోయాము. దయచేసి టైప్ చేయండి లేదా Google Chrome వాడండి.",
+        micLangUnsupported: "ఈ బ్రౌజర్‌లో తెలుగు వాయిస్ ఇన్‌పుట్ సపోర్ట్ లేదు. దయచేసి టైప్ చేయండి లేదా ఇంగ్లీష్ వాడండి.",
+        micAudioCapture: "మైక్రోఫోన్ కనుగొనబడలేదు. దయచేసి మైక్రోఫోన్ కనెక్షన్ చూడండి.",
         unsupportedBrowser: "వాయిస్ కోసం Google Chrome వాడండి లేదా టైప్ చేయండి.",
         networkError: "సర్వర్‌తో కనెక్ట్ కాలేకపోయాము. Backend రన్ అవుతుందో చూడండి.",
         replyError: "సమాధానం పొందలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
@@ -95,6 +98,9 @@ const LANGUAGE_STRINGS = {
         micDenied: "Please allow microphone permission.",
         noSpeech: "I did not hear anything. Please try again.",
         micError: "Please try again.",
+        micNetworkError: "Voice recognition service is unavailable on this browser/network. Please type below or use Google Chrome.",
+        micLangUnsupported: "Telugu voice input is not supported in this browser. Please type below or switch to English.",
+        micAudioCapture: "No microphone was detected. Please check your microphone device.",
         unsupportedBrowser: "Use Google Chrome for voice recognition, or type below.",
         networkError: "Cannot reach the server. Please make sure the backend is running.",
         replyError: "Unable to get an answer. Please try again.",
@@ -241,6 +247,39 @@ function appendMessage(role, message) {
 }
 
 // ============================================
+function getCitizenToken() {
+    return localStorage.getItem("ym_citizen_token") || "";
+}
+
+function getStaffToken() {
+    return localStorage.getItem("ym_staff_token") || "";
+}
+
+function syncPortalHeaderLinks() {
+    const citizenLink = document.getElementById("citizenPortalLink");
+    const staffLink = document.getElementById("staffPortalLink");
+    if (citizenLink) {
+        if (getCitizenToken()) {
+            citizenLink.href = "/citizen.html";
+            citizenLink.textContent = "My Dashboard";
+        } else {
+            citizenLink.href = "/login.html?portal=citizen";
+            citizenLink.textContent = "Citizen Login";
+        }
+    }
+    if (staffLink) {
+        if (getStaffToken()) {
+            staffLink.href = "/staff.html";
+            staffLink.textContent = "Staff Dashboard";
+        } else {
+            staffLink.href = "/login.html?portal=staff";
+            staffLink.textContent = "Staff Portal";
+        }
+    }
+}
+
+syncPortalHeaderLinks();
+
 // APPLICATION STORAGE
 // ============================================
 
@@ -295,8 +334,15 @@ async function loadMyApplications() {
 
     for (const id of ids) {
         try {
+            const token = getCitizenToken();
+            if (!token) break;
             const response = await fetch(
-                `${API_BASE}/api/citizen-applications/${encodeURIComponent(id)}/preview`
+                `${API_BASE}/api/citizen-applications/${encodeURIComponent(id)}/preview`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
             );
 
             const result = await response.json();
@@ -408,6 +454,16 @@ async function getMatchingForm(scheme) {
 }
 
 async function startSchemeApplication(scheme, button) {
+    const citizenToken = getCitizenToken();
+    const schemeId = String(scheme.schemeId || scheme.id || "");
+    if (!citizenToken) {
+        if (schemeId) {
+            sessionStorage.setItem("ym_pending_scheme", schemeId);
+        }
+        window.location.href = `/login.html?portal=citizen${schemeId ? `&scheme=${encodeURIComponent(schemeId)}` : ""}`;
+        return;
+    }
+
     try {
         button.disabled = true;
         button.textContent = "Starting...";
@@ -425,11 +481,14 @@ async function startSchemeApplication(scheme, button) {
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${citizenToken}`
                 },
                 body: JSON.stringify({
                     formId: form._id,
-                    language: currentLanguage
+                    schemeId: form.schemeId,
+                    language: currentLanguage,
+                    autoFillFromProfile: true
                 })
             }
         );
@@ -444,7 +503,11 @@ async function startSchemeApplication(scheme, button) {
 
         saveApplicationId(activeApplicationId);
 
-        appendMessage("assistant", t("applicationStarted"));
+        const autoCount = result.autoFilledCount || 0;
+        const startNote = autoCount > 0
+            ? `${t("applicationStarted")} (${autoCount} field(s) auto-filled from your verified profile.)`
+            : t("applicationStarted");
+        appendMessage("assistant", startNote);
 
         if (result.currentQuestion) {
             appendMessage("assistant", result.currentQuestion);
@@ -850,15 +913,18 @@ async function speakResponse(message, language) {
 // ============================================
 
 async function sendApplicationAnswer(answer) {
+    const citizenToken = getCitizenToken();
     const response = await fetch(
         `${API_BASE}/api/citizen-applications/${encodeURIComponent(activeApplicationId)}/answer`,
         {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                ...(citizenToken ? { Authorization: `Bearer ${citizenToken}` } : {})
             },
             body: JSON.stringify({
-                answer
+                answer,
+                source: "voice"
             })
         }
     );
@@ -1010,26 +1076,36 @@ const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
+let retriedFallbackLang = false;
 
-    recognition.lang = currentLanguage;
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
+function revealTypeFallback() {
+    if (typeForm) {
+        typeForm.hidden = false;
+        if (typeToggleBtn) {
+            typeToggleBtn.textContent = t("typeToggleHide");
+        }
+    }
+}
+
+function createRecognitionInstance(langCode) {
+    if (!SpeechRecognition) return null;
+
+    const rec = new SpeechRecognition();
+    rec.lang = langCode || currentLanguage;
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
 
     let finalTranscript = "";
 
-    recognition.onstart = () => {
+    rec.onstart = () => {
         finalTranscript = "";
-
         isListening = true;
-
         setStatus(t("listening"));
         updateVisualState();
     };
 
-    recognition.onresult = event => {
+    rec.onresult = event => {
         let interimTranscript = "";
 
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -1048,18 +1124,32 @@ if (SpeechRecognition) {
 
         if (finalTranscript.trim()) {
             const question = finalTranscript.trim();
-
             finalTranscript = "";
-
             sendQuestion(question);
         }
     };
 
-    recognition.onerror = event => {
+    rec.onerror = event => {
+        console.warn("Speech recognition error:", event.error, event.message || "");
         isListening = false;
         updateVisualState();
 
         if (event.error === "aborted") return;
+
+        if (
+            event.error === "language-not-supported" &&
+            rec.lang === "te-IN" &&
+            !retriedFallbackLang
+        ) {
+            retriedFallbackLang = true;
+            try {
+                recognition = createRecognitionInstance("en-IN");
+                recognition.start();
+                return;
+            } catch (_) {
+                // Fall through to clear user message
+            }
+        }
 
         if (
             event.error === "not-allowed" ||
@@ -1068,12 +1158,21 @@ if (SpeechRecognition) {
             setStatus(t("micDenied"), true);
         } else if (event.error === "no-speech") {
             setStatus(t("noSpeech"), true);
+        } else if (event.error === "language-not-supported") {
+            setStatus(t("micLangUnsupported"), true);
+            revealTypeFallback();
+        } else if (event.error === "network") {
+            setStatus(t("micNetworkError"), true);
+            revealTypeFallback();
+        } else if (event.error === "audio-capture") {
+            setStatus(t("micAudioCapture"), true);
+            revealTypeFallback();
         } else {
             setStatus(t("micError"), true);
         }
     };
 
-    recognition.onend = () => {
+    rec.onend = () => {
         isListening = false;
 
         if (
@@ -1087,10 +1186,14 @@ if (SpeechRecognition) {
         updateVisualState();
     };
 
+    return rec;
+}
+
+if (SpeechRecognition) {
+    recognition = createRecognitionInstance(currentLanguage);
 } else {
     micButton.disabled = true;
     typeForm.hidden = false;
-
     setStatus(t("unsupportedBrowser"), true);
 }
 
@@ -1104,20 +1207,27 @@ function handleMicClick() {
         return;
     }
 
-    if (!recognition) {
+    if (!SpeechRecognition) {
         setStatus(t("unsupportedBrowser"), true);
+        revealTypeFallback();
         return;
     }
 
     setStatus("");
-
-    recognition.lang = currentLanguage;
+    retriedFallbackLang = false;
 
     try {
+        if (recognition) {
+            try {
+                recognition.abort();
+            } catch (_) {}
+        }
+        recognition = createRecognitionInstance(currentLanguage);
         recognition.start();
     } catch (error) {
         console.warn("Recognition start error:", error);
         setStatus(t("micError"), true);
+        revealTypeFallback();
     }
 }
 

@@ -93,10 +93,11 @@ function detectFormFields(extractedText) {
             continue;
         }
 
-        // Remove common form punctuation.
+        // Remove leading numbering and common form punctuation/blank lines.
         const label = line
-            .replace(/[*:：]+$/g, "")
+            .replace(/^\(?\d+[.)]\s*/, "")
             .replace(/[._]{2,}/g, "")
+            .replace(/[*:：\s]+$/g, "")
             .trim();
 
         if (!label || label.length > 60) {
@@ -114,9 +115,12 @@ function detectFormFields(extractedText) {
             continue;
         }
 
-        const fieldName = createFieldName(label);
+        let fieldName = createFieldName(label);
+        if (!fieldName) {
+            fieldName = `field_${detectedFields.length + 1}`;
+        }
 
-        if (!fieldName || seen.has(fieldName)) {
+        if (seen.has(fieldName)) {
             continue;
         }
 

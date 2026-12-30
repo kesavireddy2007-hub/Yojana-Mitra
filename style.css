@@ -842,3 +842,41 @@ input:focus-visible {
     opacity: 0.7;
     cursor: not-allowed;
 }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.portal-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: #168F89;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 10px #65CFC428;
+    transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.portal-nav-link:hover {
+    background: #116D68;
+    transform: translateY(-1px);
+}
+
+.portal-nav-link.portal-nav-subtle {
+    background: #FFFFFF;
+    color: #168F89;
+    border: 1px solid #D5EFEB;
+}
+
+.portal-nav-link.portal-nav-subtle:hover {
+    background: #E6F7F4;
+}

@@ -204,4 +204,73 @@ router.get("/:id/extract-text", requireStaff, async (req, res) => {
     }
 });
 
+// PUT: Update structured fields for an application form (Staff review/adjustment).
+router.put("/:id/fields", requireStaff, async (req, res) => {
+    try {
+        const { fields } = req.body || {};
+        if (!Array.isArray(fields) || fields.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "A non-empty fields array is required."
+            });
+        }
+
+        const applicationForm = await ApplicationForm.findOne({
+            _id: req.params.id,
+            isActive: true
+        });
+
+        if (!applicationForm) {
+            return res.status(404).json({
+                success: false,
+                message: "Application form not found."
+            });
+        }
+
+        const allowedTypes = new Set(["text", "number", "date", "email", "select", "checkbox", "document"]);
+        const sanitizedFields = [];
+        const seen = new Set();
+
+        for (const f of fields) {
+            const fieldName = String(f?.fieldName || "").trim();
+            const fieldLabel = String(f?.fieldLabel || "").trim();
+            if (!fieldName || !fieldLabel || seen.has(fieldName)) continue;
+            seen.add(fieldName);
+
+            sanitizedFields.push({
+                fieldName,
+                fieldLabel,
+                fieldType: allowedTypes.has(f.fieldType) ? f.fieldType : "text",
+                required: Boolean(f.required),
+                options: Array.isArray(f.options)
+                    ? f.options.map((o) => String(o).trim()).filter(Boolean)
+                    : []
+            });
+        }
+
+        if (sanitizedFields.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No valid fields provided."
+            });
+        }
+
+        applicationForm.fields = sanitizedFields;
+        await applicationForm.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Application form fields updated successfully.",
+            formId: applicationForm._id,
+            fields: applicationForm.fields
+        });
+    } catch (error) {
+        console.error("Update application form fields error:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update application form fields."
+        });
+    }
+});
+
 module.exports = router;
