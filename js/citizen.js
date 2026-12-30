@@ -19,7 +19,7 @@
 
     // Strict client-side guard: must hold a valid citizen token
     if (!getToken("citizen")) {
-        window.location.href = "/index.html?portal=citizen";
+        window.location.href = "/login.html?portal=citizen";
         return;
     }
 
@@ -157,7 +157,7 @@
     document.getElementById("logoutBtn").addEventListener("click", () => {
         stopAllVoice();
         clearSession("citizen");
-        window.location.href = "/index.html?portal=citizen";
+        window.location.href = "/login.html?portal=citizen";
     });
 
     // Modal close helpers
@@ -833,7 +833,7 @@
         const body = document.getElementById("submitPreviewBody");
         body.innerHTML = `
             <div class="alert alert-warn" style="margin-bottom:14px;">
-                <span><strong>MOCK SUBMISSION NOTICE:</strong> Submitting records a simulated demo application inside Yojana Mithra and generates a unique <strong>YM-DEMO</strong> reference number. It does NOT submit to an official government portal.</span>
+                <span><strong>MOCK SUBMISSION NOTICE:</strong> Submitting records a simulated demo application inside Yojana Mitra and generates a unique <strong>YM-DEMO</strong> reference number. It does NOT submit to an official government portal.</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <div>
@@ -857,7 +857,7 @@
             </div>
             <label style="display:flex; align-items:flex-start; gap:9px; padding:12px; background:var(--bg); border-radius:10px; font-size:0.86rem;">
                 <input type="checkbox" id="confirmSubmissionCheckbox" style="margin-top:3px;" ${hasBlockers ? "disabled" : ""}>
-                <span>I have reviewed all values above and confirm they are accurate for this <strong>Yojana Mithra Demo Submission</strong>.</span>
+                <span>I have reviewed all values above and confirm they are accurate for this <strong>Yojana Mitra Demo Submission</strong>.</span>
             </label>
         `;
 
@@ -1434,6 +1434,12 @@
             applyLanguage(currentLanguage);
             updateUserHeader();
             await Promise.all([loadForms(), loadOverview(), loadMyApplications()]);
+            const urlParams = new URLSearchParams(window.location.search);
+            const pendingScheme = urlParams.get("scheme") || sessionStorage.getItem("ym_pending_scheme");
+            if (pendingScheme) {
+                sessionStorage.removeItem("ym_pending_scheme");
+                await startApplicationForScheme(pendingScheme, null);
+            }
         } catch (err) {
             console.warn("Init warning:", err.message);
         }

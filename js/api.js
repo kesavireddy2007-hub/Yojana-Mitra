@@ -83,7 +83,7 @@
 
         if (response.status === 401 && role && !options.skipAuthRedirect) {
             clearSession(role);
-            window.location.href = `/index.html?portal=${role}&expired=1`;
+            window.location.href = `/login.html?portal=${role}&expired=1`;
             throw new Error(data.message || "Session expired. Please sign in again.");
         }
 

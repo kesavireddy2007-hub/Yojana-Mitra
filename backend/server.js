@@ -48,19 +48,75 @@ const MAX_HISTORY_MESSAGES = 20;
 const MAX_SESSIONS = 500;
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000;
 
-// MongoDB connection
+// MongoDB connection with IPv4 + automatic retry
+let mongoConnectPromise = null;
+let mongoRetryTimer = null;
+
 async function connectMongoDB() {
     if (!process.env.MONGODB_URI) {
         console.error("MONGODB_URI is missing in backend/.env");
-        return;
+        return false;
     }
 
-    try {
-        await mongoose.connect(process.env.MONGODB_URI);
-        console.log("MongoDB connected successfully!");
-    } catch (error) {
-        console.error("MongoDB connection failed:", error.message);
+    if (mongoose.connection.readyState === 1) {
+        return true;
     }
+
+    if (!mongoConnectPromise) {
+        mongoConnectPromise = mongoose
+            .connect(process.env.MONGODB_URI, {
+                serverSelectionTimeoutMS: 5000,
+                family: 4
+            })
+            .then(() => {
+                console.log("MongoDB connected successfully!");
+                if (mongoRetryTimer) {
+                    clearTimeout(mongoRetryTimer);
+                    mongoRetryTimer = null;
+                }
+                return true;
+            })
+            .catch((error) => {
+                console.error("MongoDB connection failed:", error.message);
+                if (!mongoRetryTimer) {
+                    mongoRetryTimer = setTimeout(() => {
+                        mongoRetryTimer = null;
+                        connectMongoDB().catch(() => {});
+                    }, 15000).unref();
+                }
+                return false;
+            })
+            .finally(() => {
+                mongoConnectPromise = null;
+            });
+    }
+
+    return mongoConnectPromise;
+}
+
+function requireDatabaseConnection(req, res, next) {
+    if (mongoose.connection.readyState === 1) {
+        return next();
+    }
+
+    connectMongoDB()
+        .then((connected) => {
+            if (connected && mongoose.connection.readyState === 1) {
+                return next();
+            }
+            return res.status(503).json({
+                success: false,
+                message:
+                    "Database unavailable. Please whitelist your current IP address in MongoDB Atlas (Network Access) and try again."
+            });
+        })
+        .catch(() => {
+            return res.status(503).json({
+                success: false,
+                message:
+                    "Database unavailable. Please whitelist your current IP address in MongoDB Atlas (Network Access) and try again."
+            });
+        });
 }
 
 mongoose.connection.on("disconnected", () => {
@@ -109,13 +165,14 @@ app.use(
 
 app.use(express.json({ limit: "1mb" }));
 
-// Auth, Citizen, Staff, and Application Form APIs
-app.use("/api/auth", authRoutes);
-app.use("/api/citizen", citizenRoutes);
-app.use("/api/staff", staffRoutes);
+// Auth, Citizen, Staff, and Application Form APIs (fail fast if DB is disconnected)
+app.use("/api/auth", requireDatabaseConnection, authRoutes);
+app.use("/api/citizen", requireDatabaseConnection, citizenRoutes);
+app.use("/api/staff", requireDatabaseConnection, staffRoutes);
 
 app.use(
     "/api/citizen-applications",
+    requireDatabaseConnection,
     citizenApplicationRoutes
 );
 
@@ -130,7 +187,7 @@ app.use("/api/application-forms", (req, res, next) => {
     next();
 });
 
-app.use("/api/application-forms", applicationFormRoutes);
+app.use("/api/application-forms", requireDatabaseConnection, applicationFormRoutes);
 
 console.log(
     "DEBUG - Application form routes:",
@@ -150,8 +207,11 @@ console.log(
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 const PUBLIC_FILES = new Map([
-    ["/", path.join(ROOT_DIR, "index.html")],
+    ["/", path.join(ROOT_DIR, "login.html")],
     ["/index.html", path.join(ROOT_DIR, "index.html")],
+    ["/voice", path.join(ROOT_DIR, "index.html")],
+    ["/login", path.join(ROOT_DIR, "login.html")],
+    ["/login.html", path.join(ROOT_DIR, "login.html")],
     ["/citizen", path.join(ROOT_DIR, "citizen.html")],
     ["/citizen.html", path.join(ROOT_DIR, "citizen.html")],
     ["/staff", path.join(ROOT_DIR, "staff.html")],

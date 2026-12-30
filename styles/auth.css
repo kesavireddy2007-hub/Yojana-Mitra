@@ -69,6 +69,25 @@
     align-items: center;
 }
 
+.auth-main.auth-main-centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 20px 28px;
+    gap: 0;
+}
+
+.auth-brand-centered {
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.auth-main-centered .auth-card {
+    width: 100%;
+    max-width: 440px;
+}
+
 .auth-hero-tag {
     display: inline-flex;
     align-items: center;

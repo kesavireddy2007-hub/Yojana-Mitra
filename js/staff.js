@@ -17,7 +17,7 @@
 
     // Strict guard: only staff/admin tokens allowed
     if (!getToken("staff")) {
-        window.location.href = "/index.html?portal=staff";
+        window.location.href = "/login.html?portal=staff";
         return;
     }
 
@@ -80,7 +80,7 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
         clearSession("staff");
-        window.location.href = "/index.html?portal=staff";
+        window.location.href = "/login.html?portal=staff";
     });
 
     document.getElementById("globalRefreshBtn").addEventListener("click", () => {

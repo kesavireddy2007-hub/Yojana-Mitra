@@ -143,7 +143,8 @@
             });
 
             setSession("citizen", res.token, res.citizen);
-            window.location.href = "/citizen.html";
+            const pendingScheme = new URLSearchParams(window.location.search).get("scheme") || sessionStorage.getItem("ym_pending_scheme");
+            window.location.href = pendingScheme ? `/citizen.html?scheme=${encodeURIComponent(pendingScheme)}` : "/citizen.html";
         } catch (err) {
             showError(err.message || "Unable to sign in as citizen.");
             btn.disabled = false;
@@ -171,7 +172,8 @@
             });
 
             setSession("citizen", res.token, res.citizen);
-            window.location.href = "/citizen.html";
+            const pendingScheme = new URLSearchParams(window.location.search).get("scheme") || sessionStorage.getItem("ym_pending_scheme");
+            window.location.href = pendingScheme ? `/citizen.html?scheme=${encodeURIComponent(pendingScheme)}` : "/citizen.html";
         } catch (err) {
             showError(err.message || "Unable to register account.");
             btn.disabled = false;
